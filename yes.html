@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="./yes_style.css">
+        
+    </head> 
+    <body>
+        <div class="container">
+            <div class="celebration-header">
+                <h1 class="header_text">✨ THANKYOUUU AND ILOVEYOUUU!! ✨</h1>
+                <p class="celebration-subtitle">You just made me the happiest! 💕</p>
+            </div>
+            <div class="gif_container">
+                <img src="https://media0.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Cute animated illustration">
+                <img src="smiley.gif" alt="Cat">
+                <img src="bele.gif" alt="Cat">
+                <img src="hell.jfif" alt="Dog">
+                <img src="hell.jfif" alt="Dog">
+                <img src="hell.jfif" alt="Dog">
+                <img src="yeah.gif" alt="Dog">
+                <img src="yeah.gif" alt="Dog">
+                <img src="yeah.gif" alt="Dog">
+                <img src="ipii.gif" alt="Dog">
+                <img src="ipii.gif" alt="Dog">
+                <img src="ipii.gif" alt="Dog">
+                <img src="ipii.gif" alt="Dog">
+                <img src="wwewe.gif" alt="Dog">
+                <img src="wwewe.gif" alt="Dog">
+                <img src="wwewe.gif" alt="Dog">
+                <img src="wwewe.gif" alt="Dog">
+                <img src="fg.gif" alt="Dog">
+                <img src="meow.png" alt="Dog">
+                <img src="meow.png" alt="Dog">
+                <img src="meow.png" alt="Dog">
+                <img src="meow.png" alt="Dog">
+                <img src="stand.png" alt="Dog">
+                <img src="stand.png" alt="Dog">
+                <img src="stand.png" alt="Dog">
+                <img src="stand.png" alt="Dog">
+                <img src="stand.png" alt="Dog">
+                <img src="stand.png" alt="Dog">
+                <img src="up.png" alt="Dog">
+                 <img src="up.png" alt="Dog"> 
+                 <img src="up.png" alt="Dog">
+                  <img src="up.png" alt="Dog"> 
+                  <img src="up.png" alt="Dog">
+                <img src="up.png" alt="Dog">
+                <img src="up.png" alt="Dog">
+            </div>
+        </div>
+
+        <script>
+            const images = document.querySelectorAll('.gif_container img');
+            const container = document.querySelector('.gif_container');
+            const body = document.body;
+
+            images.forEach(img => {
+                // Random initial position
+                let x = Math.random() * (window.innerWidth - img.offsetWidth);
+                let y = Math.random() * (window.innerHeight - img.offsetHeight);
+
+                // Random direction and speed
+                let dx = (Math.random() - 0.5) * 4; // Speed between -2 and 2
+                let dy = (Math.random() - 0.5) * 4;
+
+                img.style.left = `${x}px`;
+                img.style.top = `${y}px`;
+
+                function animate() {
+                    x += dx;
+                    y += dy;
+
+                    // Bounce off walls
+                    if (x <= 0 || x >= window.innerWidth - img.offsetWidth) {
+                        dx = -dx;
+                        x = Math.max(0, Math.min(x, window.innerWidth - img.offsetWidth));
+                    }
+                    if (y <= 0 || y >= window.innerHeight - img.offsetHeight) {
+                        dy = -dy;
+                        y = Math.max(0, Math.min(y, window.innerHeight - img.offsetHeight));
+                    }
+
+                    img.style.left = `${x}px`;
+                    img.style.top = `${y}px`;
+
+                    requestAnimationFrame(animate);
+                }
+
+                animate();
+            });
+
+            // Random background color change
+            function changeBackground() {
+                const colors = ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF', '#FFA500', '#800080', '#FFC0CB', '#A52A2A'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                body.style.backgroundColor = randomColor;
+            }
+
+            setInterval(changeBackground, 1000); // Change every 1 second
+        </script>
+    </body>
+</html>
